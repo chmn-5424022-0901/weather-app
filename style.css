@@ -1,0 +1,333 @@
+:root{
+  --bg1:#0ea5e9;
+  --bg2:#6366f1;
+  --bg3:#22c55e;
+
+  --text:#0f172a;
+  --muted:#475569;
+
+  --card:rgba(255,255,255,.78);
+  --border:rgba(255,255,255,.35);
+  --shadow: 0 18px 50px rgba(2,6,23,.15);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI","Noto Sans JP", sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 15% 10%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1000px 600px at 85% 20%, rgba(255,255,255,.35), transparent 55%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  min-height:100vh;
+}
+
+.app{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ====== Page Layout ====== */
+.page{
+  flex:1;
+  display:grid;
+  place-items:center;
+  padding: 48px 16px;
+}
+
+.card{
+  width:min(520px, 92vw);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 26px;
+  overflow:hidden;
+  position:relative;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:-60px;
+  background:
+    radial-gradient(260px 260px at 20% 20%, rgba(34,197,94,.35), transparent 60%),
+    radial-gradient(300px 300px at 85% 25%, rgba(14,165,233,.35), transparent 60%),
+    radial-gradient(280px 280px at 60% 90%, rgba(99,102,241,.28), transparent 60%);
+  filter: blur(8px);
+  pointer-events:none;
+}
+
+.card > *{ position:relative; }
+
+.cardHeader{
+  display:grid;
+  gap:6px;
+  margin-bottom: 16px;
+}
+
+.cardTitle{
+  font-size: 28px;
+  letter-spacing: .2px;
+  margin:0;
+}
+
+.cardSub{
+  margin:0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ====== Search Row ====== */
+.searchRow{
+  display:flex;
+  gap:10px;
+  margin: 10px 0 14px;
+}
+
+.input{
+  flex:1;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(255,255,255,.85);
+  outline:none;
+  font-size: 14px;
+}
+
+.input:focus{
+  border-color: rgba(99,102,241,.55);
+  box-shadow: 0 0 0 4px rgba(99,102,241,.18);
+}
+
+.btn{
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.2), rgba(255,255,255,0));
+  color: #fff;
+  font-weight: 700;
+  cursor:pointer;
+  min-width: 92px;
+  box-shadow: 0 10px 20px rgba(2,6,23,.18);
+  background-color: rgba(15,23,42,.75);
+  transition: transform .08s ease, opacity .2s ease;
+}
+
+.btn:hover{ transform: translateY(-1px); }
+.btn:active{ transform: translateY(0px); }
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
+
+/* ====== States ====== */
+.error{
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(239,68,68,.12);
+  border: 1px solid rgba(239,68,68,.22);
+  color: #b91c1c;
+  font-size: 13px;
+}
+
+.empty{
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.55);
+  border: 1px dashed rgba(15,23,42,.16);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.examples{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top: 10px;
+}
+
+.ghost{
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(15,23,42,.12);
+  background: rgba(255,255,255,.7);
+  cursor:pointer;
+}
+
+/* ====== Weather Card ====== */
+.weather{
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(255,255,255,.35);
+}
+
+.weatherTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.icon{
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 999px;
+  padding: 8px;
+}
+
+.city{
+  margin:0;
+  font-size: 18px;
+}
+
+.desc{
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.icon{
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.25)) contrast(1.1) saturate(1.2);
+}
+
+.tempRow{
+  margin-top: 12px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.temp{
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.chips{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.chip{
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(15,23,42,.06);
+  border: 1px solid rgba(15,23,42,.08);
+  color: var(--muted);
+}
+
+.recentBox{
+  margin-top: 14px;
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.55);
+  border: 1px solid rgba(15,23,42,.10);
+}
+
+.recentTitle{
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: #475569;
+}
+
+.recentRow{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+.btnSecondary{
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(15,23,42,.12);
+  background: rgba(255,255,255,.75);
+  color: #0f172a;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 84px;
+}
+
+.btnSecondary:hover{
+  filter: brightness(0.98);
+}
+
+.btnSecondary:disabled{
+  opacity: .6;
+  cursor: not-allowed;
+}
+.forecast{
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15,23,42,.10);
+}
+.forecastTitle{
+  margin: 0 0 10px 0;
+  font-size: 12px;
+  color: #475569;
+}
+.forecastRow{
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px; 
+  scroll-snap-type: x mandatory;
+}
+
+.forecastRow::-webkit-scrollbar{
+  height: 8px;
+}
+.forecastRow::-webkit-scrollbar-thumb{
+  background: rgba(0,0,0,.15);
+  border-radius: 999px;
+}
+
+.forecastCard{
+  flex: 0 0 96px;     
+  scroll-snap-align: start;
+  background: rgba(255,255,255,.70);
+  border: 1px solid rgba(15,23,42,.10);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+}
+
+.forecastCard{
+  background: rgba(255,255,255,.65);
+  border: 1px solid rgba(15,23,42,.08);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+}
+.forecastDay{
+  font-size: 12px;
+  color: #334155;
+  margin-bottom: 4px;
+}
+.forecastIcon{
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.25)) contrast(1.15) saturate(1.2);
+}
+
+.forecastTemps{
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+  color: #475569;
+  white-space: nowrap; /* 折り返し防止 */
+}
