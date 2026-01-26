@@ -331,3 +331,17 @@ body{
   color: #475569;
   white-space: nowrap; /* 折り返し防止 */
 }
+.chartBox {
+  margin-top: 24px;
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+}
+
+.mapBox {
+  margin-top: 16px;
+}
+.mapTitle {
+  font-weight: bold;
+  margin-bottom: 8px;
+}

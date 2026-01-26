@@ -1,5 +1,7 @@
 import { useState } from "react";
 import TempChart from "./TempChart";
+import MapPicker from "./components/MapPicker";
+
 export default function Main() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
@@ -59,7 +61,6 @@ export default function Main() {
     const data = await res.json();
     setForecast(summarizeForecast(data.list || []));
   };
-  // :チェックマーク_緑: これが「どこに入れるの？」の答え：Main関数の中（fetchForecastByCityの近く）に置く
   const fetchForecastByGeo = async (lat, lon) => {
     const res = await fetch(
       `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=ja`
@@ -128,6 +129,29 @@ export default function Main() {
       { enableHighAccuracy: false, timeout: 10000 }
     );
   };
+  const fetchWeatherByLatLon = async (lat, lon) => {
+    setLoading(true);
+    setError("");
+
+    try {
+      const res = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${API_KEY}&units=metric&lang=ja`
+      );
+      if (!res.ok) throw new Error("天気を取得できません");
+
+      const data = await res.json();
+      setWeather(data);
+      pushRecent(data.name);
+      await fetchForecastByGeo(lat, lon);
+    } catch (err) {
+      setError(err.message || "不明なエラー");
+      setWeather(null);
+      setForecast([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <main className="page">
       <section className="card">
@@ -157,6 +181,15 @@ export default function Main() {
             現在地
           </button>
         </div>
+        <div className="mapBox">
+          <p className="mapTitle">地図をクリックして都市を選択</p>
+          <MapPicker
+            onSelect={({ lat, lng }) => {
+              fetchWeatherByLatLon(lat, lng);
+            }}
+          />
+        </div>
+
         {error ? <p className="error">{error}</p> : null}
         {weather ? (
           <div className="weather">
