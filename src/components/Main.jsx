@@ -1,4 +1,5 @@
 import { useState } from "react";
+import TempChart from "./TempChart";
 export default function Main() {
   const [city, setCity] = useState("");
   const [weather, setWeather] = useState(null);
@@ -180,6 +181,13 @@ export default function Main() {
             {forecast.length > 0 ? (
               <div className="forecast">
                 <p className="forecastTitle">5日間予報</p>
+                {forecast.length > 0 && (
+                  <div className="chartBox">
+                  <p className="forecastTitle">気温の推移</p>
+                  <TempChart forecast={forecast} />
+                  </div>
+                )}
+
                 <div className="forecastRow">
                   {forecast.map((d) => (
                     <div className="forecastCard" key={d.day}>
