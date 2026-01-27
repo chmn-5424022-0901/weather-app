@@ -1,13 +1,12 @@
 import { MapContainer, TileLayer, Marker, Popup, useMapEvents } from "react-leaflet";
 import { useState } from "react";
 import L from "leaflet";
-import pin from "../assets/pin.png"; // ← パス注意
 
 const pinIcon = new L.Icon({
-  iconUrl: pin,
-  iconSize: [30, 45],
-  iconAnchor: [15, 45],
-  popupAnchor: [0, -45],
+  iconUrl: "/pin.png",   // ← public 配下
+  iconSize: [32, 32],    // 好きなサイズ
+  iconAnchor: [16, 32],  // ピンの先端
+  popupAnchor: [0, -32],
 });
 
 function ClickHandler({ onSelect }) {
