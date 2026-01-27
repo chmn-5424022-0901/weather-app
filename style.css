@@ -39,7 +39,7 @@ body{
 }
 
 .card{
-  width:min(520px, 92vw);
+  width:min(900px, 96vw);
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 22px;
@@ -189,6 +189,10 @@ body{
 .city{
   margin:0;
   font-size: 18px;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .desc{
@@ -344,4 +348,49 @@ body{
 .mapTitle {
   font-weight: bold;
   margin-bottom: 8px;
+}
+.visualGrid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 16px;
+
+  /* 見切れ防止 */
+  width: 100%;
+  max-width: 100%;
+}
+
+.mapBox {
+  grid-row: 1 / span 2; /* 左は上下貫通 */
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.weatherBox {
+  grid-column: 2;
+  grid-row: 1;
+
+  min-width: 0;
+}
+
+.chartBox {
+  grid-column: 2;
+  grid-row: 2;
+
+  /* これがないとグラフがはみ出る */
+  min-width: 0;
+  max-height: 300px;
+}
+
+.chartBox canvas,
+.chartBox svg {
+  max-width: 100%;
+}
+
+.mapBox{
+  grid-row: 1 / span 2;
+  overflow: hidden;
+  border-radius: 16px;
+
+  min-height: 360px;
 }

@@ -10,7 +10,7 @@ function ClickHandler({ onSelect }) {
   return null;
 }
 
-export default function MapPicker({ onSelect }) {
+export default function Mapicker({ onSelect }) {
   const [marker, setMarker] = useState(null);
 
   return (

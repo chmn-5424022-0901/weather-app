@@ -1,6 +1,6 @@
 import { useState } from "react";
 import TempChart from "./TempChart";
-import MapPicker from "./components/MapPicker";
+import Mapicker from "./Mapicker";
 
 export default function Main() {
   const [city, setCity] = useState("");
@@ -151,8 +151,14 @@ export default function Main() {
       setLoading(false);
     }
   };
-
-  return (
+  const fetchCityNameJa = async (lat, lon) => {
+    const res = await fetch(
+      `https://api.openweathermap.org/geo/1.0/reverse?lat=${lat}&lon=${lon}&limit=1&appid=${API_KEY}`
+    );
+    const data = await res.json();
+    return data[0]?.local_names?.ja;
+  };
+   return (
     <main className="page">
       <section className="card">
         <header className="cardHeader">
@@ -181,46 +187,48 @@ export default function Main() {
             現在地
           </button>
         </div>
+
+      {/* ===== 地図 + 天気 + グラフ ===== */}
+      <div className="visualGrid">
+
+        {/* 左：地図 */}
         <div className="mapBox">
           <p className="mapTitle">地図をクリックして都市を選択</p>
-          <MapPicker
+          <Mapicker
             onSelect={({ lat, lng }) => {
               fetchWeatherByLatLon(lat, lng);
             }}
           />
         </div>
 
-        {error ? <p className="error">{error}</p> : null}
-        {weather ? (
-          <div className="weather">
-            <div className="weatherTop">
-              <div>
-                <h3 className="city">{weather.name}</h3>
-                <p className="desc">{weather.weather[0].description}</p>
+        {/* 右上：天気・予報 */}
+        <div className="weatherBox">
+          {weather ? (
+            <div className="weather">
+              <div className="weatherTop">
+                <div>
+                  <h3 className="city">{weather.name}</h3>
+                  <p className="desc">{weather.weather[0].description}</p>
+                </div>
+                <img
+                  className="icon"
+                  src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
+                  alt={weather.weather[0].description}
+                />
               </div>
-              <img
-                className="icon"
-                src={`https://openweathermap.org/img/wn/${weather.weather[0].icon}@2x.png`}
-                alt={weather.weather[0].description}
-              />
-            </div>
-            <div className="tempRow">
-              <div className="temp">{Math.round(weather.main.temp)}℃</div>
-              <div className="chips">
-                <span className="chip">湿度 {weather.main.humidity}%</span>
-                <span className="chip">体感 {Math.round(weather.main.feels_like)}℃</span>
-              </div>
-            </div>
-            {forecast.length > 0 ? (
-              <div className="forecast">
-                <p className="forecastTitle">5日間予報</p>
-                {forecast.length > 0 && (
-                  <div className="chartBox">
-                  <p className="forecastTitle">気温の推移</p>
-                  <TempChart forecast={forecast} />
-                  </div>
-                )}
 
+              <div className="tempRow">
+                <div className="temp">{Math.round(weather.main.temp)}℃</div>
+                <div className="chips">
+                  <span className="chip">湿度 {weather.main.humidity}%</span>
+                  <span className="chip">
+                    体感 {Math.round(weather.main.feels_like)}℃
+                  </span>
+                </div>
+              </div>
+
+              {/* 5日予報カード */}
+              {forecast.length > 0 && (
                 <div className="forecastRow">
                   {forecast.map((d) => (
                     <div className="forecastCard" key={d.day}>
@@ -230,13 +238,13 @@ export default function Main() {
                           day: "numeric",
                         })}
                       </div>
-                      {d.icon ? (
+                      {d.icon && (
                         <img
                           className="forecastIcon"
                           src={`https://openweathermap.org/img/wn/${d.icon}@2x.png`}
                           alt={d.desc || "forecast"}
                         />
-                      ) : null}
+                      )}
                       <div className="forecastTemps">
                         <span>↑{Math.round(d.max)}℃</span>
                         <span>↓{Math.round(d.min)}℃</span>
@@ -244,25 +252,23 @@ export default function Main() {
                     </div>
                   ))}
                 </div>
-              </div>
-            ) : null}
-          </div>
-        ) : (
-          <div className="empty">
-            <p>上の入力欄に都市名を入れて検索してみてね。</p>
-            <div className="examples">
-              <button className="ghost" onClick={() => setCity("Tokyo")}>
-                Tokyo
-              </button>
-              <button className="ghost" onClick={() => setCity("Sapporo")}>
-                Sapporo
-              </button>
-              <button className="ghost" onClick={() => setCity("Osaka")}>
-                Osaka
-              </button>
+              )}
             </div>
+          ) : (
+            <p className="emptyMini">都市を選択してください</p>
+          )}
+        </div>
+
+        {/* 右下：グラフ */}
+        {forecast.length > 0 && (
+          <div className="chartBox">
+            <p className="forecastTitle">気温の推移</p>
+            <TempChart forecast={forecast} />
           </div>
         )}
+
+      </div>
+
       </section>
       {recent.length > 0 ? (
         <div className="recentBox">
